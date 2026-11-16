@@ -27,44 +27,8 @@ import {
 import { Header } from './components/layout/Header';
 import { Sidebar } from './components/layout/Sidebar';
 import { SystemStatusBar } from './components/layout/SystemStatusBar';
-import { DashboardModule } from './components/modules/DashboardModule';
-import { AccountsModule } from './components/modules/AccountsModule';
-import { CustomerKYCModule } from './components/modules/CustomerKYCModule';
-import { ProductsModule } from './components/modules/ProductsModule';
-import { CasesModule } from './components/modules/CasesModule';
-import { OpportunitiesModule } from './components/modules/OpportunitiesModule';
-import { TasksModule } from './components/modules/TasksModule';
-import { LendingModule } from './components/modules/LendingModule';
-import { PaymentsSwitchModule } from './components/modules/PaymentsSwitchModule';
-import { TradeFinanceModule } from './components/modules/TradeFinanceModule';
-import { MakerCheckerModule } from './components/modules/MakerCheckerModule';
-import { AuditRegulatoryModule } from './components/modules/AuditRegulatoryModule';
-import { RelationshipIntelligenceModule } from './components/modules/RelationshipIntelligenceModule';
-import { NextBestActionModule } from './components/modules/NextBestActionModule';
-import { OpportunityRadarModule } from './components/modules/OpportunityRadarModule';
-import { AnalyticsModule } from './components/modules/AnalyticsModule';
-import { CopilotModule } from './components/modules/CopilotModule';
-import { OnboardingModule } from './components/onboarding/OnboardingModule';
-import { InteractionsModule } from './components/interactions/InteractionsModule';
-import { DocumentIntelligenceModule } from './components/documents/DocumentIntelligenceModule';
-import { RelationshipTwinModule } from './components/modules/RelationshipTwinModule';
-import { RelationshipGraphModule } from './components/modules/RelationshipGraphModule';
-import { StrategySimulatorModule } from './components/modules/StrategySimulatorModule';
-import { AgentWorkspaceModule } from './components/modules/AgentWorkspaceModule';
-import { JourneysModule } from './components/modules/JourneysModule';
-import { GroupsModule } from './components/modules/GroupsModule';
-import { GovernanceModule } from './components/modules/GovernanceModule';
-import { OperationsModule } from './components/modules/OperationsModule';
-import { PortfolioIntelligenceModule } from './components/modules/PortfolioIntelligenceModule';
-import { IntegrationsModule } from './components/modules/IntegrationsModule';
-import { AdminModule } from './components/modules/AdminModule';
-import { ShowcaseModule } from './components/modules/ShowcaseModule';
-import { CopilotDrawer } from './components/copilot/CopilotDrawer';
+import { Skeleton, SkeletonCard } from './components/common/Skeleton';
 import { CopilotProvider, useCopilot } from './context/CopilotContext';
-import { NewTransactionModal } from './components/modals/NewTransactionModal';
-import { AccountDetailModal } from './components/modals/AccountDetailModal';
-import { LienMarkModal } from './components/modals/LienMarkModal';
-import { AiBankingAssistantModal } from './components/ai/AiBankingAssistantModal';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
 import { LoginPage } from './components/auth/LoginPage';
@@ -72,6 +36,71 @@ import { AccessRestrictedNotice } from './components/common/AccessRestrictedNoti
 import { ToastProvider } from './components/common/Toast';
 import { MotionProvider } from './lib/motion';
 import { ShieldCheck, Sparkles, Bot } from 'lucide-react';
+
+// Lazy-loaded Enterprise Core Banking Modules (Code-split for sub-second Initial Load)
+const DashboardModule = React.lazy(() => import('./components/modules/DashboardModule').then((m) => ({ default: m.DashboardModule })));
+const AccountsModule = React.lazy(() => import('./components/modules/AccountsModule').then((m) => ({ default: m.AccountsModule })));
+const CustomerKYCModule = React.lazy(() => import('./components/modules/CustomerKYCModule').then((m) => ({ default: m.CustomerKYCModule })));
+const ProductsModule = React.lazy(() => import('./components/modules/ProductsModule').then((m) => ({ default: m.ProductsModule })));
+const CasesModule = React.lazy(() => import('./components/modules/CasesModule').then((m) => ({ default: m.CasesModule })));
+const OpportunitiesModule = React.lazy(() => import('./components/modules/OpportunitiesModule').then((m) => ({ default: m.OpportunitiesModule })));
+const TasksModule = React.lazy(() => import('./components/modules/TasksModule').then((m) => ({ default: m.TasksModule })));
+const LendingModule = React.lazy(() => import('./components/modules/LendingModule').then((m) => ({ default: m.LendingModule })));
+const PaymentsSwitchModule = React.lazy(() => import('./components/modules/PaymentsSwitchModule').then((m) => ({ default: m.PaymentsSwitchModule })));
+const TradeFinanceModule = React.lazy(() => import('./components/modules/TradeFinanceModule').then((m) => ({ default: m.TradeFinanceModule })));
+const MakerCheckerModule = React.lazy(() => import('./components/modules/MakerCheckerModule').then((m) => ({ default: m.MakerCheckerModule })));
+const AuditRegulatoryModule = React.lazy(() => import('./components/modules/AuditRegulatoryModule').then((m) => ({ default: m.AuditRegulatoryModule })));
+const RelationshipIntelligenceModule = React.lazy(() => import('./components/modules/RelationshipIntelligenceModule').then((m) => ({ default: m.RelationshipIntelligenceModule })));
+const NextBestActionModule = React.lazy(() => import('./components/modules/NextBestActionModule').then((m) => ({ default: m.NextBestActionModule })));
+const OpportunityRadarModule = React.lazy(() => import('./components/modules/OpportunityRadarModule').then((m) => ({ default: m.OpportunityRadarModule })));
+const AnalyticsModule = React.lazy(() => import('./components/modules/AnalyticsModule').then((m) => ({ default: m.AnalyticsModule })));
+const CopilotModule = React.lazy(() => import('./components/modules/CopilotModule').then((m) => ({ default: m.CopilotModule })));
+const OnboardingModule = React.lazy(() => import('./components/onboarding/OnboardingModule').then((m) => ({ default: m.OnboardingModule })));
+const InteractionsModule = React.lazy(() => import('./components/interactions/InteractionsModule').then((m) => ({ default: m.InteractionsModule })));
+const DocumentIntelligenceModule = React.lazy(() => import('./components/documents/DocumentIntelligenceModule').then((m) => ({ default: m.DocumentIntelligenceModule })));
+const RelationshipTwinModule = React.lazy(() => import('./components/modules/RelationshipTwinModule').then((m) => ({ default: m.RelationshipTwinModule })));
+const RelationshipGraphModule = React.lazy(() => import('./components/modules/RelationshipGraphModule').then((m) => ({ default: m.RelationshipGraphModule })));
+const StrategySimulatorModule = React.lazy(() => import('./components/modules/StrategySimulatorModule').then((m) => ({ default: m.StrategySimulatorModule })));
+const AgentWorkspaceModule = React.lazy(() => import('./components/modules/AgentWorkspaceModule').then((m) => ({ default: m.AgentWorkspaceModule })));
+const JourneysModule = React.lazy(() => import('./components/modules/JourneysModule').then((m) => ({ default: m.JourneysModule })));
+const GroupsModule = React.lazy(() => import('./components/modules/GroupsModule').then((m) => ({ default: m.GroupsModule })));
+const GovernanceModule = React.lazy(() => import('./components/modules/GovernanceModule').then((m) => ({ default: m.GovernanceModule })));
+const OperationsModule = React.lazy(() => import('./components/modules/OperationsModule').then((m) => ({ default: m.OperationsModule })));
+const PortfolioIntelligenceModule = React.lazy(() => import('./components/modules/PortfolioIntelligenceModule').then((m) => ({ default: m.PortfolioIntelligenceModule })));
+const IntegrationsModule = React.lazy(() => import('./components/modules/IntegrationsModule').then((m) => ({ default: m.IntegrationsModule })));
+const AdminModule = React.lazy(() => import('./components/modules/AdminModule').then((m) => ({ default: m.AdminModule })));
+const ShowcaseModule = React.lazy(() => import('./components/modules/ShowcaseModule').then((m) => ({ default: m.ShowcaseModule })));
+
+// Lazy-loaded Modals and Drawers (deferred until triggered by user interaction)
+const CopilotDrawer = React.lazy(() => import('./components/copilot/CopilotDrawer').then((m) => ({ default: m.CopilotDrawer })));
+const NewTransactionModal = React.lazy(() => import('./components/modals/NewTransactionModal').then((m) => ({ default: m.NewTransactionModal })));
+const AccountDetailModal = React.lazy(() => import('./components/modals/AccountDetailModal').then((m) => ({ default: m.AccountDetailModal })));
+const LienMarkModal = React.lazy(() => import('./components/modals/LienMarkModal').then((m) => ({ default: m.LienMarkModal })));
+const AiBankingAssistantModal = React.lazy(() => import('./components/ai/AiBankingAssistantModal').then((m) => ({ default: m.AiBankingAssistantModal })));
+
+// Accessible Skeleton Fallback for Module Transitions
+const ModuleLoadingFallback: React.FC = () => (
+  <div className="space-y-4 p-2 sm:p-4 animate-fade-in" aria-busy="true" aria-label="Loading module">
+    <div className="flex items-center justify-between pb-3 border-b border-[#DCE3EA] dark:border-[#26394C]">
+      <div className="space-y-1.5">
+        <Skeleton width="180px" height="20px" rounded="sm" />
+        <Skeleton width="260px" height="12px" rounded="xs" />
+      </div>
+      <Skeleton width="96px" height="32px" rounded="sm" />
+    </div>
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <SkeletonCard />
+      <SkeletonCard />
+      <SkeletonCard />
+      <SkeletonCard />
+    </div>
+    <div className="p-4 bg-white dark:bg-[#162638] border border-[#DCE3EA] dark:border-[#33485D] rounded-sm space-y-3">
+      <Skeleton height="36px" rounded="xs" />
+      <Skeleton height="36px" rounded="xs" />
+      <Skeleton height="36px" rounded="xs" />
+    </div>
+  </div>
+);
 
 const pathToModule: Record<string, ModuleType> = {
   '/': 'dashboard',
@@ -871,9 +900,10 @@ function BankingWorkplace() {
           onToggleCollapse={handleToggleSidebarCollapse}
         />
 
-        {/* Main Work Area */}
+        {/* Main Work Area with Suspense and Accessible Fallback */}
         <main className="flex-1 overflow-y-auto p-3 sm:p-4 md:p-6 bg-[#F4F6F8] dark:bg-[#080F19] min-w-0 max-w-full">
-          <div key={activeModule} className="max-w-7xl mx-auto space-y-4 sm:space-y-6 min-w-0 w-full motion-fade-in">
+          <React.Suspense fallback={<ModuleLoadingFallback />}>
+            <div key={activeModule} className="max-w-7xl mx-auto space-y-4 sm:space-y-6 min-w-0 w-full motion-fade-in">
             {activeModule === 'dashboard' && (
               <DashboardModule
                 metrics={metrics}
@@ -1366,46 +1396,58 @@ function BankingWorkplace() {
               )
             )}
           </div>
+          </React.Suspense>
         </main>
       </div>
 
       {/* Enterprise Bottom Status Bar */}
       <SystemStatusBar />
 
-      {/* Transaction & Operational Modals */}
-      <NewTransactionModal
-        isOpen={isNewTxnModalOpen}
-        onClose={() => setIsNewTxnModalOpen(false)}
-        accounts={accounts}
-        onSubmitTransaction={handleCreateTransaction}
-        officerName={user?.name || 'Deepak Nambiar'}
-        officerEmployeeId={user?.employeeId || 'EMP-401928'}
-        terminalId="TER-MUM-0104-D"
-      />
+      {/* Transaction & Operational Modals (Deferred & Suspense-wrapped) */}
+      <React.Suspense fallback={null}>
+        <NewTransactionModal
+          isOpen={isNewTxnModalOpen}
+          onClose={() => setIsNewTxnModalOpen(false)}
+          accounts={accounts}
+          onSubmitTransaction={handleCreateTransaction}
+          officerName={user?.name || 'Deepak Nambiar'}
+          officerEmployeeId={user?.employeeId || 'EMP-401928'}
+          terminalId="TER-MUM-0104-D"
+        />
 
-      <AccountDetailModal
-        isOpen={isAccountDetailModalOpen}
-        account={selectedAccount}
-        onClose={() => {
-          setIsAccountDetailModalOpen(false);
-          setSelectedAccount(null);
-        }}
-        onRequestStatusChange={handleRequestStatusChange}
-        onRequestLienChange={(acc) => {
-          setSelectedAccount(acc);
-          setIsLienModalOpen(true);
-        }}
-      />
+        <AccountDetailModal
+          isOpen={isAccountDetailModalOpen}
+          account={selectedAccount}
+          onClose={() => {
+            setIsAccountDetailModalOpen(false);
+            setSelectedAccount(null);
+          }}
+          onRequestStatusChange={handleRequestStatusChange}
+          onRequestLienChange={(acc) => {
+            setSelectedAccount(acc);
+            setIsLienModalOpen(true);
+          }}
+        />
 
-      <LienMarkModal
-        isOpen={isLienModalOpen}
-        account={selectedAccount}
-        onClose={() => {
-          setIsLienModalOpen(false);
-          setSelectedAccount(null);
-        }}
-        onSubmitLien={handleSubmitLien}
-      />
+        <LienMarkModal
+          isOpen={isLienModalOpen}
+          account={selectedAccount}
+          onClose={() => {
+            setIsLienModalOpen(false);
+            setSelectedAccount(null);
+          }}
+          onSubmitLien={handleSubmitLien}
+        />
+
+        {/* Global Slide-Over Copilot Drawer */}
+        <CopilotDrawer onNavigate={handleNavigatePath} />
+
+        {/* Global AI Banking Assistant Modal (Treasury & Knowledge) */}
+        <AiBankingAssistantModal
+          isOpen={isAiAssistantOpen}
+          onClose={() => setIsAiAssistantOpen(false)}
+        />
+      </React.Suspense>
 
       {/* Floating Gemini Banking Copilot Launcher */}
       <button
@@ -1421,15 +1463,6 @@ function BankingWorkplace() {
           <span className="text-[9px] text-slate-300 dark:text-[#8194A8] font-mono">F10 · Enterprise</span>
         </div>
       </button>
-
-      {/* Global Slide-Over Copilot Drawer */}
-      <CopilotDrawer onNavigate={handleNavigatePath} />
-
-      {/* Global AI Banking Assistant Modal (Treasury & Knowledge) */}
-      <AiBankingAssistantModal
-        isOpen={isAiAssistantOpen}
-        onClose={() => setIsAiAssistantOpen(false)}
-      />
     </div>
   );
 }
